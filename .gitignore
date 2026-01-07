@@ -1,0 +1,72 @@
+##################################
+# SISTEMA
+##################################
+.DS_Store
+Thumbs.db
+
+##################################
+# JAVA / MAVEN
+##################################
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+##################################
+# NETBEANS
+##################################
+nbproject/private/
+build/
+dist/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+##################################
+# LOGS
+##################################
+*.log
+
+##################################
+# ENTORNO / SECRETOS
+##################################
+.env
+*.env
+
+# Keys / Credentials
+*.key
+*.pem
+*.p12
+*.jks
+*.keystore
+
+# Google Cloud / AWS / Firebase
+*.json
+**/serviceAccount*.json
+**/*credentials*.json
+
+##################################
+# IDEs
+##################################
+.idea/
+.vscode/
+*.iml
+
+##################################
+# OS / CACHE
+##################################
+.cache/
+tmp/
+temp/
+
+##################################
+# BACKUPS
+##################################
+*.bak
+*.old
+
+# Clases locales con tokens (NO subir)
+src/main/java/config/GitUpload.java
+src/main/java/config/Github_Upload.java
+

@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ProductoReport" language="groovy" pageWidth="612" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b308e86d-54ab-4216-8a73-3d43020b4cdd">
+	<property name="ireport.zoom" value="1.000000000000002"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="Table Dataset 1" uuid="1258d414-eb4e-46cb-8113-3de97499a040"/>
+	<parameter name="total" class="java.lang.String"/>
+	<field name="id_producto" class="java.lang.String"/>
+	<field name="descripcion" class="java.lang.String"/>
+	<field name="iva" class="java.lang.String"/>
+	<field name="tipoPrecio" class="java.lang.String"/>
+	<field name="precioMenor" class="java.lang.String"/>
+	<field name="stockActual" class="java.lang.String"/>
+	<field name="id_rubro" class="java.lang.String"/>
+	<field name="fechaVencimiento" class="java.lang.String"/>
+	<field name="precioMayor" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="572" height="79" uuid="0d76dfe9-5288-4a2e-8c96-67d982768ed8"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Agency FB" size="50" isBold="true" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[Lista de Productos]]></text>
+			</staticText>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="61" splitType="Stretch">
+			<rectangle>
+				<reportElement x="0" y="41" width="43" height="20" uuid="8654ba96-55be-4da7-9a35-12bf99033bd0"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="43" y="41" width="83" height="20" uuid="8654ba96-55be-4da7-9a35-12bf99033bd0"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="126" y="41" width="28" height="20" uuid="8654ba96-55be-4da7-9a35-12bf99033bd0"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="226" y="41" width="55" height="20" uuid="8654ba96-55be-4da7-9a35-12bf99033bd0"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="154" y="41" width="72" height="20" uuid="8654ba96-55be-4da7-9a35-12bf99033bd0"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="336" y="41" width="50" height="20" uuid="8654ba96-55be-4da7-9a35-12bf99033bd0"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="386" y="41" width="86" height="20" uuid="8654ba96-55be-4da7-9a35-12bf99033bd0"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="472" y="41" width="100" height="20" uuid="8654ba96-55be-4da7-9a35-12bf99033bd0"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="41" width="43" height="20" uuid="fd6a79e8-bab3-421f-8bbc-33cccae4ce74"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial Black" size="12"/>
+				</textElement>
+				<text><![CDATA[ID]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="43" y="41" width="83" height="20" uuid="fd6a79e8-bab3-421f-8bbc-33cccae4ce74"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial Black" size="10"/>
+				</textElement>
+				<text><![CDATA[DESCRIPCION]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="126" y="41" width="28" height="20" uuid="fd6a79e8-bab3-421f-8bbc-33cccae4ce74"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial Black" size="10"/>
+				</textElement>
+				<text><![CDATA[IVA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="154" y="41" width="72" height="20" uuid="fd6a79e8-bab3-421f-8bbc-33cccae4ce74"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial Black" size="8"/>
+				</textElement>
+				<text><![CDATA[TIPO PRECIO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="226" y="41" width="55" height="20" uuid="fd6a79e8-bab3-421f-8bbc-33cccae4ce74"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial Black" size="5"/>
+				</textElement>
+				<text><![CDATA[PRECIO MENOR]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="386" y="41" width="86" height="20" uuid="fd6a79e8-bab3-421f-8bbc-33cccae4ce74"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial Black" size="12"/>
+				</textElement>
+				<text><![CDATA[RUBRO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="336" y="41" width="50" height="20" uuid="fd6a79e8-bab3-421f-8bbc-33cccae4ce74"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial Black" size="9"/>
+				</textElement>
+				<text><![CDATA[STOCK]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="472" y="41" width="100" height="20" uuid="fd6a79e8-bab3-421f-8bbc-33cccae4ce74"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial Black" size="10"/>
+				</textElement>
+				<text><![CDATA[F.VENCIMIENTO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="10" width="100" height="20" uuid="62096b99-39fb-4712-8496-8305602b2d02"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total de Productos:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="100" y="10" width="100" height="20" uuid="4f7b926f-27e1-4bbb-ac8a-81be92f98c80"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{total}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="281" y="41" width="55" height="20" uuid="1a033a3e-016b-4b27-8573-ef5c248ee19a"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="281" y="41" width="55" height="20" uuid="7232ca1c-fc36-4d92-945e-603c96dbfb39"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial Black" size="5"/>
+				</textElement>
+				<text><![CDATA[PRECIO MAYOR]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="43" height="20" uuid="b26b8163-aefe-4bd6-bba9-b32a272d0173"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true" isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id_producto}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="43" y="0" width="83" height="20" uuid="b26b8163-aefe-4bd6-bba9-b32a272d0173"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{descripcion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="126" y="0" width="28" height="20" uuid="b26b8163-aefe-4bd6-bba9-b32a272d0173"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{iva}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="154" y="0" width="72" height="20" uuid="b26b8163-aefe-4bd6-bba9-b32a272d0173"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{tipoPrecio}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="226" y="0" width="55" height="20" uuid="577f71e4-8d4f-47be-a5cd-ee89a40039d0"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{precioMenor}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="336" y="0" width="50" height="20" uuid="caedd82a-fd2e-486f-8650-1bddfd9ead13"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{stockActual}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="386" y="0" width="86" height="20" uuid="c923a4d1-29fe-49a6-8e9a-01abec791cc6"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{id_rubro}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="472" y="0" width="100" height="20" uuid="8c6f11b2-03b4-458b-8a28-7ab6df926e2d"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{fechaVencimiento}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="281" y="0" width="55" height="20" uuid="2714445e-a19d-4f03-9575-91b8e58e8d23"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{precioMayor}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="300" pageHeight="500" columnWidth="260" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b308e86d-54ab-4216-8a73-3d43020b4cdd">
+	<property name="ireport.zoom" value="1.000000000000002"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="47"/>
+	<style name="table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="Table Dataset 1" uuid="1258d414-eb4e-46cb-8113-3de97499a040"/>
+	<parameter name="total" class="java.lang.String"/>
+	<parameter name="totalGasto" class="java.lang.String"/>
+	<field name="fechacerrada" class="java.lang.String"/>
+	<field name="descripcion" class="java.lang.String"/>
+	<field name="debito" class="java.lang.String"/>
+	<field name="credito" class="java.lang.String"/>
+	<field name="salidaefectivo" class="java.lang.String"/>
+	<field name="salidaDebito" class="java.lang.String"/>
+	<field name="salidaCredito" class="java.lang.String"/>
+	<field name="importe" class="java.lang.String"/>
+	<title>
+		<band height="79" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="0d76dfe9-5288-4a2e-8c96-67d982768ed8" x="0" y="0" width="260" height="79"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Agency FB" size="32" isBold="true" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[Informe Caja Cerrada]]></text>
+			</staticText>
+		</band>
+	</title>
+	<detail>
+		<band height="287" splitType="Stretch">
+			<textField>
+				<reportElement uuid="6c3aadc7-42d2-490a-a570-2b3da6b70c27" x="37" y="0" width="100" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{descripcion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="8ed7daf8-9761-475e-a5f5-68c9bd1d62ab" x="0" y="0" width="37" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[CAJA:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="9933d5d5-8145-435f-81db-9103db8193b3" x="137" y="0" width="39" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[FECHA:]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="d63cd3ab-a5b0-4423-9813-a7bb1e592ce4" x="176" y="0" width="84" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{fechacerrada}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="5c5962e0-97f4-4c67-8f2a-959841a3bfa0" x="0" y="36" width="137" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[INGRESOS EN EFECTIVO:]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="4883e726-549d-42ff-9ddc-0f203a4171f2" x="152" y="36" width="100" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{importe}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="9aa63d96-6c6f-49bf-93c7-0a8c17f292e2" x="0" y="56" width="137" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[INGRESOS EN DEBITO:]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="eba2fbb4-5cf2-4e50-9bd3-5ed578ea6820" x="152" y="56" width="100" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{debito}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="69e29cea-e653-44d1-bf0b-341d0d0e61c3" x="0" y="76" width="137" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[INGRESO EN CREDITO:]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="a68b593b-691b-46d1-8532-57d8e0902d3a" x="152" y="76" width="100" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{credito}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="5adff862-81f8-4a02-81e5-06eb5a7f1b7e" x="0" y="96" width="48" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[TOTAL:]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="3c44eb21-9b9a-45f6-a4b3-6ca46dfd8198" x="52" y="96" width="100" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{total}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="cd0a7b32-f581-4287-a3fc-01eed2d01138" x="0" y="144" width="117" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[GASTOS EN FECTIVO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="58f4e615-45c3-4ba9-a973-68ae993012d0" x="0" y="164" width="117" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[GASTOS EN DEBITO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="a5ca4770-79c4-40e0-b130-32495ea78f7c" x="0" y="184" width="117" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[GASTOS EN CREDITO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="790f057d-e2a7-45af-bbfd-d97606249a7a" x="0" y="204" width="48" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[TOTAL:]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="877023aa-eb09-499a-af49-372b88b74bae" x="117" y="144" width="100" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{salidaefectivo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="52371b96-6f45-4b9f-a20e-0f330fbb7b1e" x="117" y="164" width="100" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{salidaDebito}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="a4270f07-84b2-4dbe-b92f-f3259d5c27f0" x="117" y="184" width="100" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{salidaCredito}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="63bcf376-3690-4533-9871-a13b25ee7a15" x="52" y="204" width="100" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{totalGasto}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement uuid="988d7606-2047-49c9-a3b0-9a5fb116cd33" x="0" y="129" width="260" height="1"/>
+			</line>
+		</band>
+	</detail>
+</jasperReport>
