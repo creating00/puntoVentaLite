@@ -1,7 +1,7 @@
 package provider;
 
-import config.SQLiteConnection;
 import java.sql.*;
+import config.PasswordLocal;
 import java.security.MessageDigest;
 import java.nio.charset.StandardCharsets;
 import model.Empleado;
@@ -9,7 +9,17 @@ import model.Rol;
 
 public class EmpleadoLoginProvider {
 
-    public Empleado login(String usuario, String password) {
+    private final String jdbcUrl;
+
+    public EmpleadoLoginProvider() {
+        this("jdbc:sqlite:puntoVenta.db");
+    }
+
+    EmpleadoLoginProvider(String jdbcUrl) {
+        this.jdbcUrl = jdbcUrl;
+    }
+
+    public Empleado login(String usuario, String password) throws SQLException {
 
         String sql = """
             SELECT 
@@ -21,25 +31,32 @@ public class EmpleadoLoginProvider {
                 E.ID_ROL,
                 E.ESTADO,
                 E.USUARIO,
+                E.PASSWORD,
                 R.DESCRIPCION
             FROM EMPLEADO E
             JOIN ROL R ON E.ID_ROL = R.ID_ROL
             WHERE E.USUARIO = ?
-              AND E.PASSWORD = ?
               AND E.ESTADO = 0
         """;
 
         try (
-            Connection conn = SQLiteConnection.connect();
+            Connection conn = DriverManager.getConnection(jdbcUrl);
             PreparedStatement ps = conn.prepareStatement(sql)
         ) {
 
             ps.setString(1, usuario);
-            ps.setString(2, sha256(password));
 
             try (ResultSet rs = ps.executeQuery()) {
 
-                if (rs.next()) {
+                while (rs.next()) {
+
+                    String stored = rs.getString("PASSWORD");
+                    boolean valida = PasswordLocal.esHash(stored)
+                            ? PasswordLocal.verificar(password, stored)
+                            : java.util.Objects.equals(sha256(password), stored);
+                    if (!valida) {
+                        continue;
+                    }
 
                     // 🔹 Rol completo
                     Rol rol = new Rol();
@@ -61,8 +78,6 @@ public class EmpleadoLoginProvider {
                 }
             }
 
-        } catch (Exception ex) {
-            ex.printStackTrace();
         }
 
         return null;

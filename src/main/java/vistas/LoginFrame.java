@@ -4,18 +4,23 @@
  */
 package vistas;
 
-import com.google.cloud.firestore.CollectionReference;
-import com.google.cloud.firestore.Firestore;
-import config.ApiLoginService;
+import config.SesionEmpleado;
 import java.awt.event.KeyEvent;
-import java.util.ArrayList;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.function.Consumer;
+import javax.swing.JLabel;
+import javax.swing.JComboBox;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
+import javax.swing.SwingWorker;
 import model.Empleado;
-import model.Usuario;
-import provider.EmpleadoProvider;
-import provider.UsuarioEmpleadoProvider;
-import provider.UsuarioLoginProvider;
-import provider.UsuarioProvider;
+import model.Rol;
+import provider.AutenticacionLocalProvider;
+import provider.EmpleadoLoginProvider;
+import vistas.JDialogs.SeleccionarCajaAbierta;
 
 /**
  *
@@ -23,121 +28,133 @@ import provider.UsuarioProvider;
  */
 public class LoginFrame extends javax.swing.JFrame {
 
-    ArrayList<Usuario> lista;
-    Usuario usuario = new Usuario();
-    CollectionReference reference;
-    static Firestore db;
+    private final AutenticacionLocalProvider autenticacion = new AutenticacionLocalProvider();
 
-    /**
-     * Creates new form LoginFrame
-     */
     public LoginFrame() {
+        SesionEmpleado.cerrar();
         initComponents();
-        //config.Conexion.conectarFirebase();
-        config.Conexion.conectarFirebase2();
-        //setSize(400, 400);
+        setTitle("Inicio de sesión local");
+        jLabel2.setText("INICIO DE SESIÓN LOCAL");
+        jButton2.setText("Registrar");
+        jButton2.setToolTipText("Registrar una cuenta local sin rol de administrador");
+        pack();
         setLocationRelativeTo(null);
     }
-    public void login(){
-    try {
-        String rool = String.valueOf(cmbRol.getSelectedItem());
-        String user = usuarioTxt.getText();
+
+    public void login() {
+        String user = usuarioTxt.getText().trim();
         String pass = String.valueOf(passwordTxt.getPassword());
-
-        ApiLoginService apiService = new ApiLoginService();
-
-        if (apiService.login(user, pass)) {
-            // Login exitoso
-            JOptionPane.showMessageDialog(this, "¡Administrador autenticado!");
-            
-            // Abrí la siguiente pantalla (empleados u otro menú)
-            if(rool.equals("Administrador")){
-                login2();
-            }else{
-            new LoginMysql().setVisible(true);
-            }
-        this.dispose();        
-        } else {
-            // Login fallido
-            System.out.println("Login fallido o credenciales incorrectas");
+        if (user.isEmpty() || pass.isBlank()) {
+            JOptionPane.showMessageDialog(this, "Ingrese usuario y contraseña.");
+            return;
         }
-
-    } catch (Exception e) {
-        e.printStackTrace();
+        boolean administrador = "Administrador".equals(cmbRol.getSelectedItem());
+        ejecutar(() -> administrador ? autenticacion.autenticar(user, pass)
+                : new EmpleadoLoginProvider().login(user, pass), empleado -> {
+            if (empleado == null) {
+                passwordTxt.setText("");
+                JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrectos, o cuenta inactiva.");
+                return;
+            }
+            SesionEmpleado.setEmpleado(empleado);
+            setVisible(false);
+            SeleccionarCajaAbierta abierta = new SeleccionarCajaAbierta(this, true);
+            abierta.setEmp(empleado);
+            abierta.setUser(user);
+            abierta.setAbierto(true);
+            abierta.setLocationRelativeTo(this);
+            abierta.setVisible(true);
+            dispose();
+        });
     }
-}
-    /*public void login() {
-        UsuarioProvider up = new UsuarioProvider();
-        try {
-            String user = usuarioTxt.getText();
-            String pass = String.valueOf(passwordTxt.getPassword());
-            String rool = String.valueOf(cmbRol.getSelectedItem());
-            if (rool.equals("Administrador")) {
-                Empleado empleado = new Empleado();
-                empleado.setNombre(user+ " - Administrador");
-                up.setEmpleado(empleado);
-                up.setParent(this);
-                int b = up.obtenerDatosLogin(user, pass, rool);
-                if (b == 1) {
-                    this.dispose();
-                }
+
+    public void login2() {
+        login();
+    }
+
+    private void registrar() {
+        ejecutar(autenticacion::listarRolesRegistro, this::mostrarRegistro);
+    }
+
+    private void mostrarRegistro(java.util.List<Rol> roles) {
+        if (roles.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No hay roles disponibles para el registro. Consulte al administrador.");
+            return;
+        }
+        JTextField nombre = new JTextField(20);
+        JTextField nuevoUsuario = new JTextField(20);
+        JPasswordField nuevaClave = new JPasswordField(20);
+        JPasswordField confirmarClave = new JPasswordField(20);
+        JComboBox<Rol> rol = new JComboBox<>(roles.toArray(Rol[]::new));
+        JPanel panel = new JPanel(new java.awt.GridLayout(0, 1, 4, 4));
+        panel.add(new JLabel("Nueva cuenta local"));
+        panel.add(new JLabel("Nombre"));
+        panel.add(nombre);
+        panel.add(new JLabel("Rol"));
+        panel.add(rol);
+        panel.add(new JLabel("Nuevo usuario"));
+        panel.add(nuevoUsuario);
+        panel.add(new JLabel("Contraseña"));
+        panel.add(nuevaClave);
+        panel.add(new JLabel("Confirmar contraseña"));
+        panel.add(confirmarClave);
+        while (JOptionPane.showConfirmDialog(this, panel, "Registro local",
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE) == JOptionPane.OK_OPTION) {
+            String user = nuevoUsuario.getText().trim();
+            String pass = String.valueOf(nuevaClave.getPassword());
+            String nombreCompleto = nombre.getText().trim();
+            if (nombreCompleto.isEmpty() || user.isEmpty() || pass.isBlank()) {
+                JOptionPane.showMessageDialog(this, "Ingrese nombre, usuario y contraseña.");
+                continue;
             }
-            if (rool.equals("Empleado")) {
-                Empleado empleado = new Empleado();
-                empleado.setUsuario(user);
-                empleado.setPassword(pass);
-                UsuarioEmpleadoProvider uep = new UsuarioEmpleadoProvider();
-                Long id_empleado = uep.buscarLoginEmpleado(empleado);
-                System.out.println("empleado: " + id_empleado);
-                //obtener id_usuario
-                Long id_usuario = uep.buscarUsuarioEmpleado(id_empleado);
-                System.out.println("usuario: " + id_usuario);
-                //obtener datos de usuario
-                UsuarioEmpleadoProvider usuarioEmpleadoProvider = new UsuarioEmpleadoProvider();
-                lista = usuarioEmpleadoProvider.datosUsuarios(id_usuario);
-                for (Usuario usuario : lista) {
-                    user = usuario.getUsuario();
-                    pass = usuario.getPassword();
-                    System.out.println(user + " " + pass);
-                }
-                up.setIsEmpleado(true);
-                up.setEmpleado(new EmpleadoProvider().buscarEmpleado(id_empleado));
-                up.setParent(this);
-                int b = up.obtenerDatosLogin(user, pass, rool);
-                if (b == 1) {
-                    this.dispose();
-                }
+            if (!java.util.Arrays.equals(nuevaClave.getPassword(), confirmarClave.getPassword())) {
+                JOptionPane.showMessageDialog(this, "Las contraseñas no coinciden.");
+                continue;
+            }
+            long idRol = ((Rol) rol.getSelectedItem()).getId_rol();
+            ejecutar(() -> {
+                autenticacion.registrarEmpleado(nombreCompleto, user, pass, idRol);
+                return user;
+            }, registrado -> {
+                usuarioTxt.setText(registrado);
+                passwordTxt.setText("");
+                cmbRol.setSelectedItem("Empleado");
+                JOptionPane.showMessageDialog(this, "Cuenta registrada en SQLite. Ya puede iniciar sesión.");
+                passwordTxt.requestFocusInWindow();
+            });
+            return;
+        }
+    }
+
+    private <T> void ejecutar(Callable<T> tarea, Consumer<T> alCompletar) {
+        ingresarBtn.setEnabled(false);
+        jButton2.setEnabled(false);
+        cancelarBtn.setEnabled(false);
+        new SwingWorker<T, Void>() {
+            @Override
+            protected T doInBackground() throws Exception {
+                return tarea.call();
             }
 
-        } catch (Exception e) {
-            System.err.println(e);
-        }
-
-    }*/
-    public void login2(){
-        Usuario usuario = new Usuario();
-            String user = usuarioTxt.getText();
-            UsuarioLoginProvider userProv = new UsuarioLoginProvider();         
-            usuario.setUsuario(usuarioTxt.getText());
-            usuario.setPassword(String.valueOf(passwordTxt.getPassword()));
-            String rool = String.valueOf(cmbRol.getSelectedItem());
-            try {
-                if (rool.equals("Administrador")) {
-                Empleado empleado = new Empleado();
-                empleado.setNombre(user+ " - Administrador");
-                userProv.setEmpleado(empleado);
-                userProv.setParent(this);
-                Long b = userProv.buscarUsuarioExistente(usuario);
-                if (b > 0) {                  
-                    this.dispose();
-                }
-                else{
-                JOptionPane.showMessageDialog( null,"Usuario o Contraseña Incorrecta "+b);
+            @Override
+            protected void done() {
+                ingresarBtn.setEnabled(true);
+                jButton2.setEnabled(true);
+                cancelarBtn.setEnabled(true);
+                try {
+                    alCompletar.accept(get());
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                } catch (ExecutionException ex) {
+                    Throwable causa = ex.getCause();
+                    String mensaje = causa instanceof IllegalArgumentException ? causa.getMessage()
+                            : "No se pudo acceder a la base SQLite. Revise el archivo puntoVenta.db y sus permisos.";
+                    JOptionPane.showMessageDialog(LoginFrame.this, mensaje, "Acceso local", JOptionPane.ERROR_MESSAGE);
+                    java.util.logging.Logger.getLogger(LoginFrame.class.getName())
+                            .log(java.util.logging.Level.WARNING, "Error de autenticación local", causa);
                 }
             }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        }.execute();
     }
 
     /**
@@ -312,34 +329,13 @@ public class LoginFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void ingresarBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ingresarBtnActionPerformed
-        login();
-
-        /* codigo para logiar por id docuemnto*/
-        // Obtén una referencia al documento por su ID
-        //DocumentReference docRef = FirestoreClient.getFirestore().collection("tuColeccion").document("tuDocumentoID");  
-        /*MenuFrame menuFrame = new MenuFrame();       
-        db = FirestoreClient.getFirestore();
-        DocumentReference docRef = db.collection("Usuarios").document("1");
-        // Recupera los datos del documento
-        ApiFuture<DocumentSnapshot> future = docRef.get();
-        try {
-            DocumentSnapshot document = future.get();
-
-            if (document.exists()) {
-                // El documento existe, puedes acceder a sus datos
-                Map<String, Object> data = document.getData();
-                System.out.println("Datos del documento: " + data);
-                menuFrame.setVisible(true);
-            } else {
-                System.out.println("El documento no existe.");
-            }
-        } catch (Exception e) {
-        }*/
-
+        if (ingresarBtn.isEnabled()) {
+            login();
+        }
     }//GEN-LAST:event_ingresarBtnActionPerformed
 
     private void passwordTxtKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_passwordTxtKeyPressed
-        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER && ingresarBtn.isEnabled()) {
             login();
 
         }
@@ -351,9 +347,7 @@ public class LoginFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_cancelarBtnActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-       /*LoginMysql loginMysql = new LoginMysql();
-        loginMysql.setVisible(true);
-        this.dispose();*/
+        registrar();
     }//GEN-LAST:event_jButton2ActionPerformed
 
     /**

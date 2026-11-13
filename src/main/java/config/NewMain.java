@@ -4,10 +4,8 @@
  */
 package config;
 
-import provider.UsuarioProvider;
 import vistas.AgregarClienteFrame;
 import vistas.LoginFrame;
-import vistas.LoginMysql;
 
 /**
  *
@@ -42,7 +40,7 @@ public class NewMain {
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
             java.util.logging.Logger.getLogger(AgregarClienteFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
-        LoginMysql loginFrame = new LoginMysql();
+        LoginFrame loginFrame = new LoginFrame();
         loginFrame.setVisible(true);
     }
 

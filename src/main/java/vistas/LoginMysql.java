@@ -5,17 +5,10 @@
 package vistas;
 
 import provider.EmpleadoLoginProvider;
-import config.ApiLoginService;
-import static com.google.cloud.Identity.user;
 import java.awt.event.KeyEvent;
 import javax.swing.JOptionPane;
 import model.Empleado;
-import model.Usuario;
-import provider.UsuarioLoginProvider;
-import config.ApiLoginService;
 import config.SesionEmpleado;
-import model.Rol;
-import provider.EmpleadoLoginProvider;
 import vistas.JDialogs.SeleccionarCajaAbierta;
 /**
  *
@@ -27,6 +20,7 @@ public class LoginMysql extends javax.swing.JFrame {
      * Creates new form LoginMysql
      */
     public LoginMysql() {
+        SesionEmpleado.cerrar();
         initComponents();   
         setLocationRelativeTo(null);
     }
@@ -193,7 +187,7 @@ public class LoginMysql extends javax.swing.JFrame {
     public void login() {
 
     String user = usuarioTxt.getText().trim();
-    String pass = String.valueOf(passwordTxt.getPassword()).trim();
+    String pass = String.valueOf(passwordTxt.getPassword());
 
     if (user.isEmpty() || pass.isEmpty()) {
         JOptionPane.showMessageDialog(this,
@@ -202,16 +196,11 @@ public class LoginMysql extends javax.swing.JFrame {
     }
 
     try {
-        // 🔹 Armo objeto para login
-        Empleado usuario = new Empleado();
-        usuario.setUsuario(user);
-        usuario.setPassword(pass);
-
         // 🔹 Provider
-        UsuarioLoginProvider provider = new UsuarioLoginProvider();
+        EmpleadoLoginProvider provider = new EmpleadoLoginProvider();
 
         // 🔹 Busco empleado + rol desde BD
-        Empleado emp = provider.buscarEmpleadoExistente(usuario);
+        Empleado emp = provider.login(user, pass);
 
         if (emp == null) {
             JOptionPane.showMessageDialog(this,
@@ -221,8 +210,6 @@ public class LoginMysql extends javax.swing.JFrame {
 
         // 🔹 Sesión
         SesionEmpleado.setEmpleado(emp);
-        MenuFrame menu = new MenuFrame();
-        menu.setEmpleadoCajeroTxt(emp.getId_rol().getDescripcion());
         System.out.println("Empleado logueado: " + emp.getNombre());
         System.out.println("Rol: " + emp.getId_rol().getDescripcion());
 

@@ -6,6 +6,7 @@ package vistas;
 
 import config.IconosPersonalizados;
 import config.ValidacionEnteros;
+import config.SesionEmpleado;
 import java.awt.Component;
 import java.awt.Image;
 import java.awt.event.WindowAdapter;
@@ -30,6 +31,7 @@ import provider.EmpleadoProvider;
 import provider.PermisoProvider;
 import provider.RolProvider;
 import provider.UsuarioEmpleadoProvider;
+import provider.AutenticacionLocalProvider;
 
 /**
  *
@@ -100,6 +102,17 @@ public class AgregarEmpleadoFrame extends javax.swing.JFrame {
         try {
             RolProvider rolP = new RolProvider();
             roles = rolP.ListaRol();
+            Empleado sesion = SesionEmpleado.getEmpleado();
+            boolean administrador = sesion != null && sesion.getId_rol() != null
+                    && "Administrador".equalsIgnoreCase(sesion.getId_rol().getDescripcion());
+            if (!administrador) {
+                roles.removeIf(rol -> "Administrador".equalsIgnoreCase(rol.getDescripcion().trim()));
+            } else if (roles.stream().noneMatch(rol -> "Administrador".equalsIgnoreCase(rol.getDescripcion().trim()))) {
+                Rol admin = new Rol();
+                admin.setId_rol(-1L);
+                admin.setDescripcion("Administrador");
+                roles.add(admin);
+            }
             comboModelRol = new DefaultComboBoxModel<>(roles.toArray(Rol[]::new));
             comboModelRol.insertElementAt(rolSeleccionar, 0);
             id_rolCbx.setModel(comboModelRol);
@@ -169,6 +182,14 @@ public class AgregarEmpleadoFrame extends javax.swing.JFrame {
 
     private void guardarEmpleado() {
         Empleado emp = captaurarDatos();
+        if (emp.getId_rol() == null || emp.getId_rol().getId_rol() == 0L) {
+            JOptionPane.showMessageDialog(this, "Seleccione un rol.");
+            return;
+        }
+        if ("Administrador".equalsIgnoreCase(emp.getId_rol().getDescripcion().trim())) {
+            guardarAdministrador(emp);
+            return;
+        }
 
         boolean guardar;
         guardar = new EmpleadoProvider().agregarEmpleado(emp);
@@ -180,6 +201,35 @@ public class AgregarEmpleadoFrame extends javax.swing.JFrame {
         } else {
             JOptionPane.showMessageDialog(null, "No se pudo guardar", "ERROR", JOptionPane.ERROR_MESSAGE);
         }
+    }
+
+    private void guardarAdministrador(Empleado emp) {
+        guardarBtn.setEnabled(false);
+        new javax.swing.SwingWorker<Void, Void>() {
+            @Override
+            protected Void doInBackground() throws Exception {
+                new AutenticacionLocalProvider().registrarAdministrador(emp.getUsuario(), emp.getPassword());
+                return null;
+            }
+
+            @Override
+            protected void done() {
+                guardarBtn.setEnabled(true);
+                try {
+                    get();
+                    JOptionPane.showMessageDialog(AgregarEmpleadoFrame.this, "Administrador registrado correctamente.");
+                    limpiar();
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                } catch (java.util.concurrent.ExecutionException ex) {
+                    Throwable causa = ex.getCause();
+                    JOptionPane.showMessageDialog(AgregarEmpleadoFrame.this,
+                            causa instanceof IllegalArgumentException ? causa.getMessage()
+                                    : "No se pudo registrar el administrador en SQLite.",
+                            "Registro de administrador", JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        }.execute();
     }
 
     /**

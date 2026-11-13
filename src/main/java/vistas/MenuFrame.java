@@ -223,16 +223,18 @@ public class MenuFrame extends javax.swing.JFrame {
     }
 
     public void asignarPermisosPrueba() {
-        String nombreCompleto = emp.getNombre();
-        int indiceGuion = nombreCompleto.indexOf(" - ");
-        String rol = nombreCompleto.substring(indiceGuion + 3); // Esto contendrá "Administrador"
-        if (!rol.equalsIgnoreCase("Administrador")) {
+        if (!esAdministrador()) {
             cargarMapPermisos();
             validarItem();
         } else {
-            Long id = emp.getId_empleado() * -1;
+            Long id = -Math.abs(emp.getId_empleado());
             emp.setId_empleado(id);
         }
+    }
+
+    private boolean esAdministrador() {
+        return emp != null && emp.getId_rol() != null
+                && "Administrador".equalsIgnoreCase(emp.getId_rol().getDescripcion());
     }
 
     private void validarItem() {
@@ -301,11 +303,8 @@ public class MenuFrame extends javax.swing.JFrame {
     }
 
     public String validarBackup() throws SQLException {
-        String nombreCompleto = empleadoCajeroTxt.getText();
-        int indiceGuion = nombreCompleto.indexOf(" - ");
-        String rol = nombreCompleto.substring(indiceGuion + 3); // Esto contendrá "Administrador"
         String user = "Nulo";
-        if (rol.equalsIgnoreCase("Administrador")) {
+        if (esAdministrador()) {
             user = new UsuarioSistemaProvider().buscarUsuarioExistenteString(emp.getId_empleado() * -1);
         } else {
             Long id = new UsuarioEmpleadoProvider().buscarUsuarioEmpleado(emp.getId_empleado());
