@@ -39,6 +39,15 @@ public class AgregarConfigFrame extends javax.swing.JFrame {
      */
     public AgregarConfigFrame() {
         initComponents();
+        // Acción añadida en ejecución para conservar intacto el formulario de NetBeans.
+        javax.swing.JButton datosBtn = new javax.swing.JButton("Importar / Exportar datos");
+        datosBtn.addActionListener(e -> new TransferenciaDatosDialog(this).setVisible(true));
+        java.awt.GridBagConstraints posicion = new java.awt.GridBagConstraints();
+        posicion.gridx = 1;
+        posicion.gridy = 0;
+        posicion.insets = new java.awt.Insets(4, 8, 4, 4);
+        btnPane.add(datosBtn, posicion);
+        pack();
         CargarConfig();
         ((AbstractDocument) ptoVentaTxt.getDocument()).setDocumentFilter(new ValidacionEnteros());
         setLocationRelativeTo(null);

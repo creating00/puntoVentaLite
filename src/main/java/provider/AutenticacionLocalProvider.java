@@ -2,6 +2,7 @@ package provider;
 
 import config.PasswordLocal;
 import config.SesionEmpleado;
+import config.BaseDatos;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -19,7 +20,7 @@ public class AutenticacionLocalProvider {
     private final String jdbcUrl;
 
     public AutenticacionLocalProvider() {
-        this("jdbc:sqlite:puntoVenta.db");
+        this(null);
     }
 
     public AutenticacionLocalProvider(String jdbcUrl) {
@@ -27,6 +28,9 @@ public class AutenticacionLocalProvider {
     }
 
     private Connection conectar() throws SQLException {
+        if (jdbcUrl == null) {
+            return BaseDatos.conectar();
+        }
         Connection c = DriverManager.getConnection(jdbcUrl);
         try (Statement s = c.createStatement()) {
             s.execute("PRAGMA busy_timeout = 5000");

@@ -57,11 +57,9 @@ public class ConfiguracionProvider {
 
     public ArrayList<Configuracion> ListaConfig() {
         ArrayList<Configuracion> lista = new ArrayList<Configuracion>();
-        PreparedStatement pstmt = null;
-        ResultSet rs = null;
-        try {
-            pstmt = conn.connect().prepareStatement("SELECT * FROM CONFIGURACION");
-            rs = pstmt.executeQuery();
+        try (java.sql.Connection c = conn.connect();
+                PreparedStatement pstmt = c.prepareStatement("SELECT * FROM CONFIGURACION");
+                ResultSet rs = pstmt.executeQuery()) {
             while (rs.next()) {
                 Configuracion configuracion = new Configuracion();
                 configuracion.setId_configuracion(rs.getLong("id_configuracion"));

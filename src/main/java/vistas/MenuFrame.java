@@ -6,7 +6,6 @@ package vistas;
 
 import config.CommonMethods;
 import config.ExcelReport;
-import config.Github_Upload;
 import config.JasperReportPDF;
 import config.MenuPermisos;
 import config.ValidacionDecimal;
@@ -2295,13 +2294,7 @@ public class MenuFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_adminCajaAbActionPerformed
 
     private void jMenuItem15ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem15ActionPerformed
-        try {
-            // TODO add your handling code here:
-            user = validarBackup();
-            new Github_Upload().backup(user);
-        } catch (SQLException ex) {
-            Logger.getLogger(MenuFrame.class.getName()).log(Level.SEVERE, null, ex);
-        }
+        new TransferenciaDatosDialog(this).setVisible(true);
 
     }//GEN-LAST:event_jMenuItem15ActionPerformed
 

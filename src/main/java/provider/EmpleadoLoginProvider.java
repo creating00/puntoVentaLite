@@ -2,6 +2,7 @@ package provider;
 
 import java.sql.*;
 import config.PasswordLocal;
+import config.BaseDatos;
 import java.security.MessageDigest;
 import java.nio.charset.StandardCharsets;
 import model.Empleado;
@@ -12,7 +13,7 @@ public class EmpleadoLoginProvider {
     private final String jdbcUrl;
 
     public EmpleadoLoginProvider() {
-        this("jdbc:sqlite:puntoVenta.db");
+        this(null);
     }
 
     EmpleadoLoginProvider(String jdbcUrl) {
@@ -40,7 +41,7 @@ public class EmpleadoLoginProvider {
         """;
 
         try (
-            Connection conn = DriverManager.getConnection(jdbcUrl);
+            Connection conn = jdbcUrl == null ? BaseDatos.conectar() : DriverManager.getConnection(jdbcUrl);
             PreparedStatement ps = conn.prepareStatement(sql)
         ) {
 
